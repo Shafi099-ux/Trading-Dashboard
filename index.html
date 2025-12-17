@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Trading Dashboard Replica</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root {
+  --bg: #0b0f1a;
+  --panel: #12172a;
+  --panel-2: #161c33;
+  --primary: #4f6cff;
+  --green: #23c483;
+  --red: #e15555;
+  --text: #e6e9f0;
+  --muted: #8b91a7;
+  --border: #1f2544;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Top Promo Bar */
+.top-bar {
+  background: linear-gradient(90deg, #6d5cff, #8b5cff);
+  color: white;
+  text-align: center;
+  padding: 10px;
+  font-size: 14px;
+}
+
+/* Layout */
+.container {
+  display: flex;
+  height: calc(100vh - 40px);
+}
+
+/* Sidebar */
+.sidebar {
+  width: 80px;
+  background: #090d18;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 20px;
+  gap: 20px;
+}
+
+.icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--panel);
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.icon.active {
+  background: var(--primary);
+  color: white;
+}
+
+/* Main Content */
+.main {
+  flex: 1;
+  padding: 25px;
+  overflow-y: auto;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header h1 {
+  font-size: 24px;
+}
+
+.buy-btn {
+  background: var(--primary);
+  border: none;
+  padding: 12px 20px;
+  color: white;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* Cards */
+.cards {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 20px;
+  margin-top: 25px;
+}
+
+.card {
+  background: var(--panel);
+  border-radius: 14px;
+  padding: 18px;
+  border: 1px solid var(--border);
+}
+
+.card h3 {
+  margin: 0 0 10px;
+  font-size: 16px;
+}
+
+.stat {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-size: 14px;
+}
+
+.green { color: var(--green); }
+.red { color: var(--red); }
+.muted { color: var(--muted); }
+
+/* Calendar */
+.calendar {
+  margin-top: 25px;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.day {
+  background: var(--panel-2);
+  border-radius: 10px;
+  padding: 10px;
+  height: 90px;
+  font-size: 13px;
+  border: 1px solid var(--border);
+}
+
+.day.green {
+  background: rgba(35,196,131,0.15);
+}
+
+.day.red {
+  background: rgba(225,85,85,0.18);
+}
+
+.day strong {
+  display: block;
+  margin-bottom: 5px;
+}
+
+/* Weekly Summary */
+.weekly {
+  margin-top: 20px;
+}
+
+.week {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+</style>
+</head>
+
+<body>
+
+<div class="top-bar">
+  Haven't purchased yet? Use code <b>HELLO</b> & Get 20% OFF on your first purchase!
+</div>
+
+<div class="container">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="icon active">🏠</div>
+    <div class="icon">📊</div>
+    <div class="icon">🏆</div>
+    <div class="icon">📅</div>
+    <div class="icon">⚙️</div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+
+    <div class="header">
+      <h1>Hey, Tahmid 👋</h1>
+      <button class="buy-btn">BUY CHALLENGE</button>
+    </div>
+
+    <div class="cards">
+
+      <!-- Left Card -->
+      <div class="card">
+        <h3>#10717902</h3>
+        <div class="stat"><span>Balance</span><span>$4,499.72</span></div>
+        <div class="stat"><span>PnL</span><span class="red">-$500.28</span></div>
+        <div class="stat"><span>Status</span><span class="red">Not Passed</span></div>
+      </div>
+
+      <!-- Right Card -->
+      <div class="card">
+        <h3>Daily Summary</h3>
+
+        <div class="calendar-grid">
+          <div class="day green">
+            <strong>1</strong>
+            <span class="green">+$14.90</span>
+          </div>
+          <div class="day green">
+            <strong>2</strong>
+            <span class="green">+$86.00</span>
+          </div>
+          <div class="day green">
+            <strong>3</strong>
+            <span class="green">+$159.86</span>
+          </div>
+          <div class="day red">
+            <strong>4</strong>
+            <span class="red">-$88.72</span>
+          </div>
+          <div class="day green">
+            <strong>5</strong>
+            <span class="green">+$156.30</span>
+          </div>
+          <div class="day red">
+            <strong>8</strong>
+            <span class="red">-$92.81</span>
+          </div>
+          <div class="day red">
+            <strong>9</strong>
+            <span class="red">-$119.40</span>
+          </div>
+          <div class="day green">
+            <strong>10</strong>
+            <span class="green">+$38.56</span>
+          </div>
+          <div class="day green">
+            <strong>11</strong>
+            <span class="green">+$128.68</span>
+          </div>
+        </div>
+
+        <div class="weekly">
+          <div class="week">
+            <span>Week One</span>
+            <span class="green">+$328.34</span>
+          </div>
+          <div class="week">
+            <span>Week Two</span>
+            <span class="red">-$46.97</span>
+          </div>
+          <div class="week">
+            <span>Week Three</span>
+            <span class="green">+$92.62</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+</div>
+
+</body>
+</html>
